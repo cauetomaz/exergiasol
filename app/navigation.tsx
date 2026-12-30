@@ -25,6 +25,7 @@ export function SiteFooter() {
     <a className="site-wordmark" href="/">Exergia <span>SOL</span></a>
     <nav aria-label="Informações e acesso">
       <a href="/termos">Como funciona e termos</a>
+      <a href="/certificacao">Certificação participativa</a>
       <a href="/selo">Selo entre pares</a>
       <a href="/admin">Administração</a>
     </nav>

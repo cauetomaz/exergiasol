@@ -261,3 +261,26 @@ body { background: #f8f5e9; color: #21382a; }
   .journey-grid { grid-template-columns: 1fr; }
   .wallet-cover > img { object-position: 55% center; }
 }
+
+.producer-map {
+  margin-top: 1.5rem;
+  scroll-margin-top: 6rem;
+}
+
+.producer-map select {
+  display: block;
+  max-width: 100%;
+  min-height: 44px;
+  margin: .5rem 0 1rem;
+  padding: .5rem;
+  font: inherit;
+}
+
+.producer-map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(18rem, 55vw, 28rem);
+  border: 1px solid #c5cabb;
+  border-radius: .7rem;
+  background: #ebefe4;
+}

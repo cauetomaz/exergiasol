@@ -98,7 +98,7 @@ export default function Selo() {
   return <>
     <main className="seal-page">
       <nav className="seal-nav" aria-label="Selo entre pares">
-        <a href="/">Cestas</a><a href="#inicio">Selo entre pares</a><a href="#lotes">Meus lotes</a><a href="#roadmap">Roadmap</a>
+        <a href="/">Cestas</a><a href="#inicio">Selo entre pares</a><a href="#lotes">Meus lotes</a><a href="#roadmap">Roadmap</a><a href="/certificacao">Certificação participativa</a>
       </nav>
       {error && <p className="error" role="alert">{error}</p>}
       {notice && <p role="status">{notice}</p>}

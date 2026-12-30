@@ -52,6 +52,7 @@ export default function Participate() {
     <p className="journey-kicker">Para produtores</p>
     <h1>Mostre de onde vem o seu produto</h1>
     <p className="journey-lead">Registre a origem do lote e convide colegas que visitaram sua produção. Duas confirmações completam o selo entre pares.</p>
+    <p><a href="/certificacao#participar-spg">Como participar de um Sistema Participativo de Garantia</a></p>
     <div className="journey-grid">
       <article><h2>Ative seu perfil</h2><p>Use sua conta do Exergia SOL e informe o nome público e a região da produção.</p></article>
       <article><h2>Registre um lote</h2><p>Informe o produto, a data e a origem. O lote recebe um link para compartilhar.</p></article>

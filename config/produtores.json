@@ -7,7 +7,12 @@
     "story": [
       "Na Fazenda Tupinambá, Sol cultiva cacau, cupuaçu, açaí, banana e outras frutas em sistema de cabruca. Segundo o relato na planilha de ofertas, o manejo prioriza o cuidado com a água, a fauna e a flora. Parte da produção é para consumo da família e os excedentes complementam a renda.",
       "Os produtos Terra Preta são preparados e embalados artesanalmente. Nesta cesta, a marca oferece cupuaçu cristalizado com açúcar comum ou de coco e amêndoas de cupuaçu desidratadas."
-    ]
+    ],
+    "location": {
+      "latitude": -14.5913,
+      "longitude": -39.2862,
+      "source": "https://mapcarta.com/pt/24987850"
+    }
   },
   {
     "id": "seo-cacao",
@@ -17,6 +22,11 @@
     "story": [
       "A Seo Cacao apresenta o chocolate como uma forma de transformar o cacau cultivado no território em sustento e de valorizar o trabalho de quem o produz. O catálogo reúne chocolate de origem e amêndoas de cacau caramelizadas e torradas.",
       "Na planilha de ofertas, a marca relata que a propriedade está em processo de certificação orgânica participativa pela Rede de Agroecologia Povos da Mata."
-    ]
+    ],
+    "location": {
+      "latitude": -14.2789,
+      "longitude": -38.99584,
+      "source": "https://mapcarta.com/pt/19267558"
+    }
   }
 ]

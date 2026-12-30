@@ -25,6 +25,11 @@ export default async function ProducerPage({ params }: { params: Promise<{ id: s
         <a href={"/ofertas#oferta-" + offer.id}>{offer.name}{offer.variant && " · " + offer.variant}</a>
       </li>)}</ul>
     </section>
+    <section className="panel">
+      <h2>Certificação orgânica</h2>
+      <p>Consulte o cadastro oficial para verificar a situação e o escopo da certificação.</p>
+      <p><a href="/certificacao#consulta">Como consultar a certificação</a> · <a href="/produtores#mapa">Mapa dos produtores</a></p>
+    </section>
     <LinkedSeals producerId={id} />
   </main>
 }
