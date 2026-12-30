@@ -130,6 +130,7 @@ export default function Conta() {
           {profile.role === "buyer" && <a href="/ofertas#minhas-solicitacoes">Minhas solicitações</a>}
           {!back.startsWith("/participar") && <a href="/participar">{producerActive ? "Área do produtor" : "Quero me tornar produtor"}</a>}
         </div>
+        {producerActive && <p><a href="/participar#solicitacao-spg">Acompanhar solicitação de participação no SPG</a></p>}
         {provider === "email" && <p><button disabled={busy} onClick={() => void logout()}>Sair da conta</button></p>}
         {provider === "chatgpt" && <p><a href="/signout-with-chatgpt?return_to=%2F" target="_top">Sair da conta</a></p>}
       </section> : <form className="panel" key={mode} onSubmit={register}>

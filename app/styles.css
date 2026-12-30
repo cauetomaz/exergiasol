@@ -284,3 +284,12 @@ body { background: #f8f5e9; color: #21382a; }
   border-radius: .7rem;
   background: #ebefe4;
 }
+
+#solicitacao-spg {
+  scroll-margin-top: 6rem;
+}
+
+.spg-message {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

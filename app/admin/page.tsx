@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react"
 
+import SpgRequests from "../spg/requests"
 import OriginLinks from "./origin-links"
 import BasketRequests from "./basket-requests"
 import FreightPlan from "./freight-plan"
@@ -98,6 +99,7 @@ export default function Admin() {
           setConfirmRoute(null)
           setSettings(empty)
         })}>Sair</button>
+        <SpgRequests admin />
         <BasketRequests />
         <OriginLinks />
         <section className="panel">

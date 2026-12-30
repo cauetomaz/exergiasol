@@ -465,6 +465,75 @@ async function originRoute(request, bucket, url, admin) {
   return saved ? json({ ok: true }) : error("Os vínculos mudaram em outra sessão. Atualize e tente novamente.", 409)
 }
 
+const spgPrefix = "spg/requests/"
+
+async function spgRoute(request, env, bucket, url, admin) {
+  const method = request.method
+  const id = url.searchParams.get("id")
+  if (admin && method === "GET") {
+    const page = await bucket.list({
+      prefix: spgPrefix, limit: 20, cursor: url.searchParams.get("cursor") || undefined,
+    })
+    const cases = await Promise.all(page.objects.map(async item => (await bucket.get(item.key))?.json()))
+    return json({ cases: cases.filter(Boolean), cursor: page.truncated ? page.cursor : "" })
+  }
+
+  let caseId = id
+  if (!admin) {
+    const producer = await sealProducer(request, env, bucket)
+    if (!producer) return error("Ative seu perfil de produtor para acessar a solicitação.", 403)
+    caseId = hex(await crypto.subtle.digest("SHA-256", encoder.encode("spg:" + producer.id)))
+  }
+  if (!/^[a-f0-9]{64}$/.test(caseId ?? "")) return error("Solicitação inválida.", 400)
+
+  const key = spgPrefix + caseId
+  const file = await bucket.get(key)
+  const current = file ? await file.json() : null
+  if (method === "GET") return json({ case: current })
+  if (method !== "POST") return error("Operação inválida.", 405)
+
+  const raw = await request.text()
+  if (raw.length > 8_192) return error("Solicitação muito longa.", 413)
+  const data = JSON.parse(raw)
+  const date = new Date().toISOString()
+  let next
+
+  if (!admin && data?.action === "submit") {
+    if (current) return error("Já existe uma solicitação para esta conta.", 409)
+    const unit = typeof data.unit === "string" ? data.unit.trim() : ""
+    const city = typeof data.city === "string" ? data.city.trim() : ""
+    const products = typeof data.products === "string" ? data.products.trim() : ""
+    const contact = typeof data.contact === "string" ? data.contact.trim() : ""
+    if (!unit || unit.length > 100 || !city || city.length > 100 || !products || products.length > 500 || !contact || contact.length > 150) {
+      return error("Preencha unidade, município, produtos e contato.", 400)
+    }
+    next = {
+      id: caseId, unit, city, products, contact, status: "submitted", revision: 1,
+      history: [{ action: "submit", date }],
+    }
+  } else {
+    if (!current) return error("Solicitação não encontrada.", 404)
+    if (data?.revision !== current.revision) return error("A solicitação mudou. Atualize a tela e tente novamente.", 409)
+    const allowed = admin
+      ? ["submitted", "responded"].includes(current.status) && ["request-info", "record-referral"].includes(data.action)
+      : current.status === "needs-info" && data.action === "reply"
+    if (!allowed) return error("Esta ação não está disponível na etapa atual.", 409)
+    const message = typeof data.message === "string" ? data.message.trim() : ""
+    if (!message || message.length > 1500) return error("Escreva uma mensagem de até 1.500 caracteres.", 400)
+    if (current.history.length >= 100) return error("O histórico chegou ao limite. Contate a equipe.", 409)
+    const statuses = { "request-info": "needs-info", reply: "responded", "record-referral": "referred" }
+    next = {
+      ...current, status: statuses[data.action], revision: current.revision + 1,
+      history: [...current.history, { action: data.action, date, message }],
+    }
+  }
+
+  const onlyIf = file ? { etagMatches: file.etag } : { etagDoesNotMatch: "*" }
+  const saved = await bucket.put(key, JSON.stringify(next), { onlyIf })
+  return saved ? json({ case: next }, current ? 200 : 201)
+    : error("A solicitação mudou. Atualize a tela e tente novamente.", 409)
+}
+
 async function route(request, env, url) {
   const { pathname } = url
   const method = request.method
@@ -493,6 +562,8 @@ async function route(request, env, url) {
   if (pathname.startsWith("/api/admin/") && !(await authorized(request, env))) return error("Entre como administrador.", 401)
   const bucket = env.BUCKET
   if (!bucket) return error("Armazenamento privado indisponível.", 503)
+  if (pathname === "/api/spg") return spgRoute(request, env, bucket, url, false)
+  if (pathname === "/api/admin/spg") return spgRoute(request, env, bucket, url, true)
   if (pathname === "/api/origin") return originRoute(request, bucket, url, false)
   if (pathname === "/api/admin/origin") return originRoute(request, bucket, url, true)
   if (pathname === "/api/admin/origin/lots" && method === "GET") {

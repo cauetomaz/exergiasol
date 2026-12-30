@@ -2,6 +2,8 @@
 
 import { useEffect, useState, type FormEvent } from "react"
 
+import SpgRequests from "../spg/requests"
+
 type Profile = { role: "buyer" | "producer"; name: string; city?: string; producer?: { name: string; city: string } }
 
 function validReturn(hash: string | null) {
@@ -75,5 +77,6 @@ export default function Participate() {
         <button className="primary" disabled={busy}>{busy ? "Ativando…" : "Ativar perfil"}</button>
       </form> : <p><a className="exergia-button exergia-gold" href={"/conta?voltar=" + encodeURIComponent(accountReturn)}>Entrar ou criar uma conta</a></p>}
     </section>
+    {active && <SpgRequests name={profile?.producer?.name ?? profile?.name} city={profile?.producer?.city ?? profile?.city} />}
   </main>
 }
